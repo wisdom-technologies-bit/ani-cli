@@ -289,6 +289,7 @@ async def try_resolve(service, mal_id: int, episode: int, audio: str, quality: s
             playback_hint=PLAYBACK_HINT,
             cache={"hit": False, "age_seconds": 0, "validated_by": "fresh_probe"},
             intro=resolved["intro"], outro=resolved["outro"],
+            thumbnails_vtt=resolved.get("thumbnails_vtt"),
         )
         payload.mal = MalContext(
             mal_id=mal_id, mal_episode=episode, hianime_id=slug, episode_id=str(matched["number"]),

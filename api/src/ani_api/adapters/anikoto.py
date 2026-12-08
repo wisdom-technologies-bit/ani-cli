@@ -37,6 +37,22 @@ _AJAX_HEADERS = {
     "X-Requested-With": "XMLHttpRequest",
     "Accept": "application/json, text/javascript, */*; q=0.01",
 }
+
+
+def _thumbnail_track(tracks: list[dict[str, Any]]) -> str | None:
+    """The scrub-preview sprite URL, if the player listed one.
+
+    MegaPlay lists the storyboard as an ordinary subtitle track whose kind starts
+    with "thumb" (`thumbnails`). It is not a subtitle, so it stays out of
+    `subtitles`, but it is the preview the seek bar shows, so it is passed up as
+    `thumbnails_vtt` instead of being dropped.
+    """
+    for track in tracks:
+        file = track.get("file")
+        if isinstance(file, str) and file.strip() and str(track.get("kind", "")).startswith("thumb"):
+            return file.strip()
+    return None
+
 _EPISODE = re.compile(
     r'data-number="(?P<num>[^"]+)"|data-num="(?P<num2>[^"]+)"'
     r'[^>]*data-mal="(?P<mal>\d*)"[^>]*data-ids="(?P<ids>[^"]+)"',
@@ -244,6 +260,7 @@ def stream(slug: str, episode: str, audio: str = "sub", server_name: str | None 
                      "kind": t.get("kind") or "captions"}
                     for t in tracks if t.get("file") and not str(t.get("kind", "")).startswith("thumb")
                 ],
+                "thumbnails_vtt": _thumbnail_track(tracks),
                 "intro": skip.get("intro"),
                 "outro": skip.get("outro"),
             }
@@ -452,6 +469,7 @@ def stream(slug: str, episode: str, audio: str = "sub", server_name: str | None 
                      "kind": t.get("kind") or "captions"}
                     for t in tracks if t.get("file") and not str(t.get("kind", "")).startswith("thumb")
                 ],
+                "thumbnails_vtt": _thumbnail_track(tracks),
                 "intro": skip.get("intro"),
                 "outro": skip.get("outro"),
             }
