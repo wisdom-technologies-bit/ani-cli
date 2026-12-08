@@ -20,6 +20,8 @@ class StreamSet:
     subtitles: list[SubtitleTrack] = field(default_factory=list)
     audio_track_url: str | None = None
     mal_id: str | None = None
+    # Scrub-preview sprite (WebVTT), when the provider publishes one.
+    thumbnails_vtt: str | None = None
 
 
 @runtime_checkable

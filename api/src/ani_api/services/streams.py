@@ -320,6 +320,7 @@ class StreamService:
             alternatives=[v for v in probed if v is not chosen and v.playable],
             subtitles=subs,
             subtitle_count=len(subs),
+            thumbnails_vtt=streams.thumbnails_vtt,
             subtitle_default_id=default_track.id if default_track else None,
             audio_tracks=[{"source": "muxed", "separate_audio_track_url": streams.audio_track_url}],
             headers_required={

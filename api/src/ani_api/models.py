@@ -219,6 +219,13 @@ class StreamResponse(BaseModel):
     mal: Optional[MalContext] = None
     intro: Optional[list[float]] = None   # AniKoto/MegaPlay skip markers
     outro: Optional[list[float]] = None
+    # The provider's scrub-preview track (a WebVTT image sprite), when it has one.
+    # Both adapters used to drop it: AniKoto lists it as a track whose kind starts
+    # with "thumb", and ZokoAnime names it in sprite_vtt and lists it among the
+    # subtitles. It is never a subtitle, so it stays out of `subtitles`; this is
+    # the only place it is exposed. Optional, so an older cached payload and any
+    # provider without a sprite keep working unchanged.
+    thumbnails_vtt: Optional[str] = None
 
 
 class DownloadResponse(BaseModel):

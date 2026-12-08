@@ -95,6 +95,9 @@ class ZokoAnimeAdapter:
             provider=self.name, master_url=master, referer=referer, variants=variants,
             subtitles=subs, audio_track_url=audio[0]["uri"] if audio else None,
             mal_id=(lambda m: m.group(1) if m else None)(re.search(r"/mal/(\d+)/", embed_url)),
+            # The sprite is not a subtitle, but it is the scrub preview: pass it
+            # up instead of dropping it on the floor.
+            thumbnails_vtt=sprite.strip() or None,
         )
 
     async def aclose(self) -> None:
